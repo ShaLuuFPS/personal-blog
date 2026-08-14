@@ -31,16 +31,16 @@ export function RepoGrid({ repos }: { repos: GitHubRepo[] }) {
               <button
                 key={tab}
                 onClick={() => setActive(tab)}
-                className={`rounded-full border px-4 py-1.5 text-sm transition-all duration-200 ${
+                className={`rounded-md border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 active:scale-[0.96] ${
                   isActive
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted hover:border-foreground hover:text-foreground"
+                    ? "border-accent bg-accent text-on-accent shadow-[0_0_18px_rgba(16,185,129,0.3)]"
+                    : "border-border bg-surface/50 text-muted hover:border-accent/40 hover:text-foreground"
                 }`}
               >
                 {tab === "all" ? "全部" : tab}
                 <span
                   className={`ml-1.5 text-xs ${
-                    isActive ? "text-background/60" : "text-subtle"
+                    isActive ? "text-on-accent/70" : "text-subtle"
                   }`}
                 >
                   {count}

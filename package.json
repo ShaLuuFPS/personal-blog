@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "new": "node scripts/new-post.mjs",
+    "publish": "node scripts/publish.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

@@ -17,7 +17,7 @@ export function Figure({
 }: FigureProps) {
   if (src) {
     return (
-      <div className={`overflow-hidden rounded-lg border border-border ${ratio} ${className}`}>
+      <div className={`overflow-hidden rounded-xl border border-border ${ratio} ${className}`}>
         <Image
           src={src}
           alt={alt}
@@ -30,7 +30,7 @@ export function Figure({
 
   return (
     <div
-      className={`${ratio} flex items-center justify-center rounded-lg border border-dashed border-border bg-surface ${className}`}
+      className={`${ratio} flex items-center justify-center rounded-xl border border-dashed border-border bg-surface ${className}`}
     >
       <span className="text-[11px] uppercase tracking-widest text-subtle">
         {label}

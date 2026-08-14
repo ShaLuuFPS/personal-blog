@@ -12,4 +12,7 @@ export type Post = {
   description: string;
   type: PostType;
   cover?: string;
+  draft?: boolean;
+  /** 预计阅读时长（分钟），按中文 350 字/分钟 + 英文 200 词/分钟估算 */
+  readingMinutes: number;
 };
