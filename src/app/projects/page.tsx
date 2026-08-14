@@ -16,9 +16,9 @@ export default async function ProjectsPage() {
   return (
     <>
       <Hero
-        title="我造过的"
-        highlight="东西"
-        description="实时同步自我的 GitHub。新增或更新仓库后，这里会在一小时内自动刷新。点击标签按语言筛选。"
+        title="造过的"
+        highlight="轮子"
+        description="实时同步自我的 GitHub，每小时刷新。能跑的都在这，不能跑的也在这。"
       />
 
       <div className="mx-auto max-w-4xl px-6 pb-28">

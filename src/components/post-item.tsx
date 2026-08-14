@@ -47,7 +47,7 @@ export function PostItem({
                 {postTypeLabels[post.type]}
               </span>
               <span>·</span>
-              <span>精选</span>
+              <span>最新</span>
             </div>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent-bright sm:text-3xl">
               {post.title}

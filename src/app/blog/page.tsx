@@ -12,9 +12,9 @@ export default function BlogPage() {
   return (
     <>
       <Hero
-        title="所思"
-        highlight="所记"
-        description="技术笔记与生活随笔。我相信写作是最好的思考工具——既记录代码，也记录生活。"
+        title="写过的"
+        highlight="字"
+        description="一半是笔记，一半是牢骚。"
       />
 
       <div className="mx-auto max-w-4xl px-6 pb-28">

@@ -5,10 +5,10 @@ import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "你的名字",
-    template: "%s — 你的名字",
+    default: "ShaLuu",
+    template: "%s — ShaLuu",
   },
-  description: "个人网站，记录用代码构建事物的所思所想。",
+  description: "ShaLuu 的个人网站：项目、笔记，和一些牢骚。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

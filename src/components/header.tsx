@@ -70,7 +70,7 @@ export function Header() {
           href="/"
           className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
         >
-          你的名字<span className="text-accent">.</span>
+          ShaLuu<span className="text-accent">.</span>
         </Link>
         <div className="flex items-center gap-3 sm:gap-6">
           <ul className="relative flex items-center gap-3 sm:gap-5">
@@ -105,7 +105,7 @@ export function Header() {
             />
           </ul>
           <a
-            href="https://github.com/yourusername"
+            href="https://github.com/ShaLuuFPS"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden rounded-md bg-accent px-3.5 py-1.5 text-xs font-semibold text-on-accent transition-all duration-200 hover:bg-accent-bright hover:shadow-[0_0_24px_rgba(16,185,129,0.4)] active:scale-95 sm:inline-block"

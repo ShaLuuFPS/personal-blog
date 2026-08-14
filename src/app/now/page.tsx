@@ -19,7 +19,7 @@ export default function NowPage() {
     <>
       <Hero
         title="此刻的"
-        highlight="我"
+        highlight="状态"
         description={now.intro}
       />
 

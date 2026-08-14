@@ -21,9 +21,9 @@ export default async function Home() {
   return (
     <>
       <Hero
-        title="用代码构建"
-        highlight="值得用的东西"
-        description="我是你的名字，一名软件工程师。这里记录我的项目、写作与思考，相信好的产品源于克制与专注。"
+        title="白天上班"
+        highlight="晚上造轮子"
+        description="写代码挣钱，也写代码玩。踩的坑和出的活都记在这儿。"
         stats={[
           { value: String(posts.length), label: "篇文章" },
           { value: String(repos.length), label: "个开源项目" },
@@ -42,7 +42,7 @@ export default async function Home() {
         {/* 精选文章 */}
         {featuredPost && (
           <section className="mb-24">
-            <SectionHeading title="最新写作" href="/blog" />
+            <SectionHeading title="最近写的" href="/blog" />
             <Reveal>
               <PostItem post={featuredPost} variant="featured" />
             </Reveal>
@@ -70,7 +70,7 @@ export default async function Home() {
         {/* 近期文章 */}
         {restPosts.length > 0 && (
           <section>
-            <SectionHeading title="近期文章" href="/blog" />
+            <SectionHeading title="更早一些" href="/blog" />
             <Reveal>
               <div className="border-t border-border">
                 {restPosts.slice(0, 3).map((post) => (
