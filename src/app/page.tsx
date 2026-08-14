@@ -1,13 +1,18 @@
-import { projects } from "@/lib/projects";
-import { posts } from "@/lib/posts";
+import { getAllPosts } from "@/lib/content";
+import { getGitHubRepos } from "@/lib/github";
 import { Hero } from "@/components/hero";
 import { SectionHeading } from "@/components/section-heading";
-import { ProjectCard } from "@/components/project-card";
+import { RepoCard } from "@/components/repo-card";
 import { PostItem } from "@/components/post-item";
 import { NowPreview } from "@/components/now-preview";
 
-export default function Home() {
-  const featuredProjects = projects.slice(0, 2);
+// ISR: 每小时自动刷新 GitHub 数据
+export const revalidate = 3600;
+
+export default async function Home() {
+  const posts = getAllPosts();
+  const repos = await getGitHubRepos();
+  const featuredRepos = repos.slice(0, 2);
   const [featuredPost, ...restPosts] = posts;
 
   return (
@@ -31,14 +36,20 @@ export default function Home() {
           <PostItem post={featuredPost} variant="featured" />
         </section>
 
-        {/* 精选项目 */}
+        {/* 精选项目（来自 GitHub） */}
         <section className="mb-24">
-          <SectionHeading title="精选项目" href="/projects" />
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.name} project={project} />
-            ))}
-          </div>
+          <SectionHeading title="GitHub 项目" href="/projects" />
+          {featuredRepos.length > 0 ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {featuredRepos.map((repo) => (
+                <RepoCard key={repo.name} repo={repo} />
+              ))}
+            </div>
+          ) : (
+            <p className="py-10 text-center text-sm text-subtle">
+              暂时无法加载 GitHub 项目
+            </p>
+          )}
         </section>
 
         {/* 近期文章 */}

@@ -1,0 +1,51 @@
+---
+title: "Next.js 16 上手指南"
+date: "2026-01-15"
+description: "快速了解新版本的特性，以及与旧版相比有哪些重要变化。"
+type: "tech"
+---
+
+Next.js 16 带来了一系列重要更新。如果你正准备迁移或新开项目，这篇指南会帮你快速抓住重点。
+
+## 核心变化
+
+### 1. Turbopack 成为默认
+
+从 16 开始，`next dev` 默认使用 Turbopack。启动速度和热更新都有明显提升，绝大多数项目可以零配置直接受益。
+
+### 2. Cache Components（实验性）
+
+新的缓存模型把"什么该缓存"从 fetch 层面上移到了组件层面。通过 `"use cache"` 指令，你可以精确声明哪些组件的输出需要缓存。
+
+```tsx
+async function PostList() {
+  "use cache";
+  const posts = await getPosts();
+  return <ul>{posts.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;
+}
+```
+
+### 3. params 与 searchParams 变为异步
+
+App Router 的 `params` 和 `searchParams` 现在是 Promise，需要 `await`：
+
+```tsx
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  // ...
+}
+```
+
+## 迁移建议
+
+- 先升到 Next.js 15 最新版，处理完弃用警告再升 16
+- 检查自定义 webpack 配置是否与 Turbopack 兼容
+- 第三方库如果依赖了旧的 `params` 行为，需要等它们更新
+
+## 小结
+
+Next.js 16 的方向很明确：更快的构建、更精细的缓存控制、更简洁的异步 API。新项目可以直接上，老项目建议先跑一遍 CI 再决定。

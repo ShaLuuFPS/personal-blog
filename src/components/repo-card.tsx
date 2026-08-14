@@ -1,0 +1,53 @@
+import type { GitHubRepo } from "@/lib/github";
+
+function formatCount(n: number) {
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+  return String(n);
+}
+
+function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("zh-CN", {
+    year: "numeric",
+    month: "short",
+  });
+}
+
+export function RepoCard({ repo }: { repo: GitHubRepo }) {
+  const link = repo.homepage ?? repo.url;
+
+  return (
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col justify-between gap-6 border border-border p-6 transition-all duration-300 hover:border-foreground"
+    >
+      <div>
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="text-base font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
+            {repo.name}
+          </h3>
+          {repo.language && (
+            <span className="shrink-0 text-xs text-subtle">
+              {repo.language}
+            </span>
+          )}
+        </div>
+        <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted">
+          {repo.description ?? "暂无描述"}
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between text-xs text-subtle">
+        <div className="flex items-center gap-3">
+          <span>★ {formatCount(repo.stars)}</span>
+          <span>·</span>
+          <time>更新于 {formatDate(repo.updatedAt)}</time>
+        </div>
+        <span className="transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">
+          →
+        </span>
+      </div>
+    </a>
+  );
+}

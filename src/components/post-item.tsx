@@ -16,10 +16,15 @@ type PostItemProps = {
   href?: string;
 };
 
-export function PostItem({ post, variant = "row", href = "/blog" }: PostItemProps) {
+export function PostItem({
+  post,
+  variant = "row",
+  href,
+}: PostItemProps) {
+  const link = href ?? `/blog/${post.slug}`;
   if (variant === "featured") {
     return (
-      <Link href={href} className="group block">
+      <Link href={link} className="group block">
         <Figure
           src={post.cover}
           alt={post.title}
@@ -50,7 +55,7 @@ export function PostItem({ post, variant = "row", href = "/blog" }: PostItemProp
   }
 
   return (
-    <Link href={href} className="group flex items-start justify-between gap-8 py-7">
+    <Link href={link} className="group flex items-start justify-between gap-8 py-7">
       <div className="flex-1">
         <div className="flex items-center gap-3 text-xs text-subtle">
           <time>{formatDate(post.date)}</time>

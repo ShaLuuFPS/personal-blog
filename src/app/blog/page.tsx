@@ -1,4 +1,4 @@
-import { posts } from "@/lib/posts";
+import { getAllPosts } from "@/lib/content";
 import { Hero } from "@/components/hero";
 import { PostList } from "@/components/post-list";
 
@@ -7,6 +7,7 @@ export const metadata = {
 };
 
 export default function BlogPage() {
+  const posts = getAllPosts();
   return (
     <>
       <Hero
