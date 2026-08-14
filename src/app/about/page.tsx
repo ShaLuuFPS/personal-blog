@@ -10,7 +10,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <Hero title={profile.name} highlight={profile.tagline} />
+      <Hero title={profile.name} description={profile.tagline} />
 
       <div className="mx-auto max-w-4xl px-6 pb-28">
         {/* 头像 + 简介 */}
