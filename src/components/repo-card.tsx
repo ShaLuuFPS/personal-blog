@@ -1,5 +1,5 @@
 import type { GitHubRepo } from "@/lib/github";
-import { Spotlight } from "./spotlight";
+import { SpotlightCard } from "./spotlight-card";
 
 function formatCount(n: number) {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
@@ -17,12 +17,12 @@ export function RepoCard({ repo }: { repo: GitHubRepo }) {
   const link = repo.homepage ?? repo.url;
 
   return (
-    <Spotlight className="h-full rounded-xl">
+    <SpotlightCard className="h-full rounded-xl hover:-translate-y-1">
       <a
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-surface/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface hover:shadow-[0_16px_50px_-12px_rgba(16,185,129,0.18)]"
+        className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-surface/50 p-6 transition-colors duration-300 hover:border-accent/40 hover:bg-surface hover:shadow-[0_16px_50px_-12px_rgba(16,185,129,0.18)]"
       >
         <div>
           <div className="flex items-baseline justify-between gap-3">
@@ -51,6 +51,6 @@ export function RepoCard({ repo }: { repo: GitHubRepo }) {
           </span>
         </div>
       </a>
-    </Spotlight>
+    </SpotlightCard>
   );
 }

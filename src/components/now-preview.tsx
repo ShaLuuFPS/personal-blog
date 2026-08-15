@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { now } from "@/lib/now";
-import { Spotlight } from "./spotlight";
+import { SpotlightCard } from "./spotlight-card";
 
 function formatUpdatedAt(date: string) {
   return new Date(date).toLocaleDateString("zh-CN", {
@@ -11,7 +11,7 @@ function formatUpdatedAt(date: string) {
 
 export function NowPreview() {
   return (
-    <Spotlight className="rounded-2xl">
+    <SpotlightCard className="rounded-2xl">
       <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/50 p-8 transition-colors duration-300 hover:border-accent/30">
         {/* 角落光晕 */}
         <div
@@ -54,6 +54,6 @@ export function NowPreview() {
           更新于 {formatUpdatedAt(now.updatedAt)}
         </p>
       </div>
-    </Spotlight>
+    </SpotlightCard>
   );
 }

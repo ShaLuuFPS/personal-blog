@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Figure } from "./figure";
-import { Spotlight } from "./spotlight";
+import { SpotlightCard } from "./spotlight-card";
 import { type Post, postTypeLabels } from "@/lib/posts";
 
 function formatDate(date: string) {
@@ -25,10 +25,10 @@ export function PostItem({
   const link = href ?? `/blog/${post.slug}`;
   if (variant === "featured") {
     return (
-      <Spotlight className="rounded-2xl">
+      <SpotlightCard className="rounded-2xl hover:-translate-y-1">
         <Link
           href={link}
-          className="group block rounded-2xl border border-border bg-surface/60 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface hover:shadow-[0_24px_70px_-20px_rgba(16,185,129,0.22)]"
+          className="group block rounded-2xl border border-border bg-surface/60 transition-colors duration-500 hover:border-accent/40 hover:bg-surface hover:shadow-[0_24px_70px_-20px_rgba(16,185,129,0.22)]"
         >
           <div className="p-3 pb-0">
             <Figure
@@ -63,7 +63,7 @@ export function PostItem({
             </span>
           </div>
         </Link>
-      </Spotlight>
+      </SpotlightCard>
     );
   }
 

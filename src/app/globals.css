@@ -80,21 +80,6 @@ body {
   animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* 光晕呼吸 */
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-.animate-glow {
-  animation: glow-pulse 7s ease-in-out infinite;
-}
-
 /* 滚动进入视口时的渐显 */
 .reveal {
   opacity: 0;
@@ -109,7 +94,22 @@ body {
   transform: translateY(0);
 }
 
-/* Hero 点阵网格背景（向四周淡出） */
+/* 注册可过渡的自定义属性（旧浏览器自动退化为无过渡）。
+   --mx/--my 必须继承：它们写在元素上、由 ::after 消费，
+   inherits:false 会让伪元素只拿到 initial-value */
+@property --mx {
+  syntax: "<length>";
+  initial-value: -600px;
+  inherits: true;
+}
+@property --my {
+  syntax: "<length>";
+  initial-value: -600px;
+  inherits: true;
+}
+
+/* Hero 点阵网格：基础层（静态暗点，椭圆遮罩限定在标题区域）+
+   鼠标跟随层（聚光灯——光晕和点变亮是同一盏灯，流行做法） */
 .dot-grid {
   background-image: radial-gradient(
     circle,
@@ -127,29 +127,129 @@ body {
     black 22%,
     transparent 72%
   );
+  transition:
+    --mx 0.25s ease-out,
+    --my 0.25s ease-out;
 }
 
-/* 卡片鼠标跟随高光 */
-.spotlight {
+.dot-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(
+      circle 300px at var(--mx) var(--my),
+      rgba(52, 211, 153, 0.13),
+      rgba(52, 211, 153, 0.05) 45%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle,
+      rgba(52, 211, 153, 0.9) 1px,
+      transparent 1.5px
+    );
+  background-size: auto, 26px 26px;
+  -webkit-mask-image: radial-gradient(
+    circle 320px at var(--mx) var(--my),
+    black 0%,
+    rgba(0, 0, 0, 0.5) 40%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    circle 320px at var(--mx) var(--my),
+    black 0%,
+    rgba(0, 0, 0, 0.5) 40%,
+    transparent 78%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.hero:hover .dot-grid::after {
+  opacity: 1;
+}
+
+/* 卡片：光斑跟随 + 边框流光（业界标准做法，Cruip / Vercel / Linear 同款）。
+   --mx/--my 由 spotlight-card.tsx 写入，@property 注册给了 0.25s 平滑尾随 */
+.spotlight-card {
   position: relative;
+  transition:
+    --mx 0.25s ease-out,
+    --my 0.25s ease-out,
+    transform 0.5s ease;
 }
 
-.spotlight::after {
+/* 卡内光斑 + 提亮点阵（与 hero 聚光灯同一套语言），hover 时亮起。
+   z-index 压过内容层：hover 时卡片的 -translate-y-1 会创建层叠上下文，
+   不提升 z-index 光会被卡片自己的底色盖住 */
+.spotlight-card::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  background: radial-gradient(
-    340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(52, 211, 153, 0.09),
-    transparent 65%
+  z-index: 2;
+  background-image:
+    radial-gradient(
+      circle 300px at var(--mx) var(--my),
+      rgba(52, 211, 153, 0.07),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle,
+      rgba(52, 211, 153, 0.85) 1px,
+      transparent 1.5px
+    );
+  background-size: auto, 26px 26px;
+  -webkit-mask-image: radial-gradient(
+    circle 320px at var(--mx) var(--my),
+    black 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    transparent 78%
   );
+  mask-image: radial-gradient(
+    circle 320px at var(--mx) var(--my),
+    black 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    transparent 78%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
-.spotlight:hover::after {
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* 边框流光：::after 本身就是一圈 1px 圆角边框（正好叠在卡片真边框上），
+   径向遮罩把可见性限定在光标附近——只有靠近光标的那段发亮。
+   卡片内层自带的 hover:border-accent/40 是整圈淡绿底色，两层叠加后
+   光标附近的一段会明显更亮，远处只剩底色 */
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(52, 211, 153, 0.85);
+  pointer-events: none;
+  z-index: 3;
+  -webkit-mask-image: radial-gradient(
+    circle 360px at var(--mx) var(--my),
+    black 0%,
+    rgba(0, 0, 0, 0.4) 45%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    circle 360px at var(--mx) var(--my),
+    black 0%,
+    rgba(0, 0, 0, 0.4) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.spotlight-card:hover::after {
   opacity: 1;
 }
 
@@ -170,7 +270,9 @@ pre code {
     animation: none !important;
     transition: none !important;
   }
-  .spotlight::after {
+  .hero,
+  .dot-grid,
+  .spotlight-card {
     transition: none;
   }
 }

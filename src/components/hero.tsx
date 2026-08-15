@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef, type MouseEvent } from "react";
+
 type HeroStat = {
   value: string;
   label: string;
@@ -11,24 +15,28 @@ type HeroProps = {
 };
 
 export function Hero({ title, highlight, description, stats }: HeroProps) {
-  return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-28 text-center sm:pb-24 sm:pt-36">
-      {/* 点阵网格背景 */}
-      <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 -z-10" />
+  const gridRef = useRef<HTMLDivElement>(null);
 
-      {/* 顶部绿色光晕 */}
+  // 驱动点阵高亮层：坐标相对点阵元素本身，直接写在其 style 上（带 CSS 过渡拖尾）
+  const onMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const rect = grid.getBoundingClientRect();
+    grid.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    grid.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <section
+      onMouseMove={onMouseMove}
+      className="hero relative overflow-hidden px-6 pb-20 pt-28 text-center sm:pb-24 sm:pt-36"
+    >
+      {/* 点阵网格背景：光晕与点阵高亮由同一层聚光灯驱动（见 globals.css .dot-grid） */}
       <div
+        ref={gridRef}
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center"
-      >
-        <div
-          className="animate-glow h-[440px] w-[min(780px,110vw)] -translate-y-[42%] rounded-full blur-3xl"
-          style={{
-            background:
-              "radial-gradient(closest-side, rgba(16,185,129,0.28), rgba(16,185,129,0.09) 55%, transparent 78%)",
-          }}
-        />
-      </div>
+        className="dot-grid pointer-events-none absolute inset-0 -z-10"
+      />
 
       <h1
         className="animate-fade-up mx-auto max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-6xl"
