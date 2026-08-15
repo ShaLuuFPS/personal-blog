@@ -22,7 +22,7 @@ export function RepoCard({ repo }: { repo: GitHubRepo }) {
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-surface/50 p-6 transition-colors duration-300 hover:border-accent/40 hover:bg-surface hover:shadow-[0_16px_50px_-12px_rgba(16,185,129,0.18)]"
+        className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-surface/50 p-6 transition-colors duration-300 hover:border-accent/20 hover:bg-surface hover:shadow-[0_16px_50px_-12px_rgba(16,185,129,0.18)]"
       >
         <div>
           <div className="flex items-baseline justify-between gap-3">

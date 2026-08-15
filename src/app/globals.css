@@ -197,7 +197,7 @@ body {
     ),
     radial-gradient(
       circle,
-      rgba(52, 211, 153, 0.85) 1px,
+      rgba(52, 211, 153, 0.4) 1px,
       transparent 1.5px
     );
   background-size: auto, 26px 26px;
@@ -230,20 +230,20 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 1px solid rgba(52, 211, 153, 0.85);
+  border: 1px solid rgba(52, 211, 153, 1);
   pointer-events: none;
   z-index: 3;
   -webkit-mask-image: radial-gradient(
     circle 360px at var(--mx) var(--my),
     black 0%,
-    rgba(0, 0, 0, 0.4) 45%,
-    transparent 75%
+    rgba(0, 0, 0, 0.55) 50%,
+    transparent 78%
   );
   mask-image: radial-gradient(
     circle 360px at var(--mx) var(--my),
     black 0%,
-    rgba(0, 0, 0, 0.4) 45%,
-    transparent 75%
+    rgba(0, 0, 0, 0.55) 50%,
+    transparent 78%
   );
   opacity: 0;
   transition: opacity 0.35s ease;

@@ -12,7 +12,7 @@ function formatUpdatedAt(date: string) {
 export function NowPreview() {
   return (
     <SpotlightCard className="rounded-2xl">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/50 p-8 transition-colors duration-300 hover:border-accent/30">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/50 p-8 transition-colors duration-300 hover:border-accent/15">
         {/* 角落光晕 */}
         <div
           aria-hidden

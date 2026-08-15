@@ -28,7 +28,7 @@ export function PostItem({
       <SpotlightCard className="rounded-2xl hover:-translate-y-1">
         <Link
           href={link}
-          className="group block rounded-2xl border border-border bg-surface/60 transition-colors duration-500 hover:border-accent/40 hover:bg-surface hover:shadow-[0_24px_70px_-20px_rgba(16,185,129,0.22)]"
+          className="group block rounded-2xl border border-border bg-surface/60 transition-colors duration-500 hover:border-accent/20 hover:bg-surface hover:shadow-[0_24px_70px_-20px_rgba(16,185,129,0.22)]"
         >
           <div className="p-3 pb-0">
             <Figure
